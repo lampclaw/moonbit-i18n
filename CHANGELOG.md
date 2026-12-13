@@ -6,13 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+Preparing `0.9.5` for release.
+
 ### Changed
 
-- Use Bun `1.4.4` for JavaScript dependency installation and package scripts.
-  Replace `package-lock.json` with `bun.lock`, preserving all resolved package
-  versions and integrity hashes. CI uses frozen installs and a pinned setup-bun
-  action. Node remains the pinned JavaScript/Intl test host, with the same
-  MF2 differential and browser acceptance gates.
+- Pin MoonBit `1.0.0-rc2+ca74ebe6d` (Moon `0.1.20261207`), x `0.5.10`,
+  parser `0.4.10` and async `0.22.11`. The CLI uses core path resolution,
+  reports failures and keeps the `moon-i18n` launcher after installation.
+- Use Bun `1.4.5` with frozen `bun.lock` installs and package scripts.
+  Node LTS `26.15.0` remains the Intl test host with Playwright `1.66.0`
+  and `messageformat@4.1.0`. CI pins setup-node `v7.2.0`.
+- Upgrade the example to Rabbita `0.18.0` and Warren `0.5.0`. Generate
+  compact BCP 47 tables and minify the final browser bundle with Bun.
+  The Web budgets, public APIs, profiles and normative inputs stay frozen.
 
 ## [0.9.4] - 2026-11-16
 

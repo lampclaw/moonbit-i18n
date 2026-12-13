@@ -5,21 +5,19 @@
 This document defines the supported `0.x` Web release line. A target is supported
 only when it is named here and exercised by the release gates.
 
-The `0.9.4` maintenance release updates MoonBit, compatible
-dependencies, Node LTS, and browser tooling. It preserves the supported target
-set, public and generated APIs, profiles, and CLI/wire contracts. The matrix
-below describes the `0.9.4` runtime baseline and current development tooling.
-The post-release package-manager migration uses Bun; published releases keep
-the tooling recorded in their acceptance documents.
+The matrix describes the unreleased `0.9.5` checkout. The compiler is a
+release candidate. The library stays on the `0.9.x` compatibility line with
+unchanged targets, APIs, profiles, CLI and wire contracts. Published `0.9.4`
+uses MoonBit `0.10.20+65efd5b93` and Node `26.13.1`.
 
 ## Supported matrix
 
 | Surface | Release gate | Support level |
 |---|---|---|
-| MoonBit toolchain | archive `0.10.20+65efd5b93`, Moon `0.1.20261104`, moonc `0.10.20` | Pinned compatibility and CI release gate |
-| JavaScript runtime | Node.js `26.13.1` | Sole server/runtime and product gate |
-| JavaScript package manager | Bun `1.4.4` | Exact packageManager pin and frozen `bun.lock` install |
-| Browser runtime | Chromium, Firefox, and WebKit supplied by locked Playwright `1.65.1` | Generated facade, upstream MF2 suites, differential cases, and application scenarios |
+| MoonBit toolchain | archive `1.0.0-rc2+ca74ebe6d`, Moon `0.1.20261207`, moonc `1.0.0-rc2` | Pinned compatibility and CI release gate |
+| JavaScript runtime | Node.js `26.15.0` | Sole server/runtime and product gate |
+| JavaScript package manager | Bun `1.4.5` | Exact packageManager pin and frozen `bun.lock` install |
+| Browser runtime | Chromium, Firefox, and WebKit supplied by locked Playwright `1.66.0` | Generated facade, upstream MF2 suites, differential cases, and application scenarios |
 | CLI operating systems | Ubuntu 24.04, macOS 15, Windows 2025 | Wasm `moonx`, native CLI, and installed launcher |
 | Portable core | Native, Wasm, Wasm-GC, JavaScript | Compile and target-independent behavior |
 | Locale-sensitive formatter | JavaScript | Product backend, using the host `Intl` implementation |
@@ -63,7 +61,10 @@ the JavaScript product-conformance statement.
   compiler's `Int32` spelling of the `Int` alias back to the exact `0.9.3`
   bytes, then applies that older bridge to the original candidate.
 
-The parser and async pins are `0.4.8` and `0.22.9`.
+The library pins XML `0.6.1`, x `0.5.10`, parser `0.4.10` and async `0.22.11`.
+The CLI uses `moonbitlang/core/path` and reports path resolution errors.
+Rabbita `0.18.0` is confined to the example. Warren `0.5.0` builds it and
+Bun minifies the resulting JavaScript through `bun run build:browser`.
 `moonbit-community/normalization@0.5.2` replaces the earlier package coordinate
 while retaining the same Unicode 16.0.0 normalization tables. This build migration
 does not advance the normative MF2/CLDR/IANA inputs. The current Node `Intl`

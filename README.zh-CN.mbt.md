@@ -3,7 +3,7 @@
 [English](README.mbt.md)
 
 `lampclaw/i18n` 是 MoonBit 的类型安全、生成优先 i18n 工作流。
-`0.9.4` 以一个模块提供 runtime、generator、可移植 `moonx` CLI，以及独立的固定
+`0.9.5` 以一个模块提供 runtime、generator、可移植 `moonx` CLI，以及独立的固定
 Unicode MF2 语法/data-model、resolution、stable 默认函数与公开 registry API。生成的应用 facade 当前面向
 JavaScript，并通过 `Result` 错误边界使用宿主环境的 `Intl`。
 
@@ -13,15 +13,15 @@ JavaScript，并通过 `Result` 错误边界使用宿主环境的 `Intl`。
 
 ## 路线图与当前状态
 
-`0.9.4` 将维护基线更新为 MoonBit `0.10.20+65efd5b93`、Node LTS `26.13.1`
-和 Playwright `1.65.1`。它保留 `0.9.0` 冻结的 JavaScript Unicode
+尚未发布的 `0.9.5` 将维护基线更新为 MoonBit `1.0.0-rc2+ca74ebe6d`、Node LTS `26.15.0`
+和 Playwright `1.66.0`。它保留 `0.9.0` 冻结的 JavaScript Unicode
 MF2 candidate，以及应用 loader 的 10 秒超时、有界流式读取和重试请求隔离。
 新 scaffold 会端到端使用显式 stable `unicode-mf2-ldml48.2-js-v2`。Draft `:date`、
 `:time`、`:datetime` 必须使用单独命名的
 `unicode-mf2-ldml48.2-js-v2+experimental-datetime-v1`。省略 `messageProfile` 是 error
 `I18N1003`；legacy standards v1 作为带 warning 的迁移桥梁保留。
 
-`0.9.4` 发布后的开发使用 Bun `1.4.4` 管理 JavaScript 依赖和 package scripts，
+开发环境使用 Bun `1.4.5` 管理 JavaScript 依赖和 package scripts，
 提交 `bun.lock`，通过 `bun install --frozen-lockfile` 安装。
 Node 继续作为固定版本的 JavaScript/Intl 测试宿主。
 
@@ -42,7 +42,8 @@ conformance 与真实消费者验收门槛。
 
 ## 安装与运行 CLI
 
-以下 registry 命令将库和 CLI 固定到 `0.9.4`。评估源码 checkout 时，请执行
+以下命令使用已发布的库和 CLI `0.9.4`，对应 MoonBit `0.10.20+65efd5b93`。
+使用 RC2 验证 `0.9.5` 时，请在源码仓库执行
 `moon run --target wasm cmd/i18n -- --help`，并参考
 [仓库示例](examples/rabbita_todo/README.zh-CN.mbt.md)。
 

@@ -59,9 +59,8 @@ try {
   ]);
   const generatedDataFiles = new Set([
     // This source is a mechanical encoding of the SHA-256-pinned IANA
-    // registry. Its generator/checksum gate covers every mapping; counting
-    // thousands of match arms as hand-written control flow would obscure the
-    // coverage of the parser and canonicalization algorithm that consumes it.
+    // registry. The generator/checksum gate covers the mappings. The table
+    // decoder and canonicalization algorithm remain in measured code.
     "runtime/bcp47_registry.generated.mbt",
   ]);
   let generatedDataHit = 0;

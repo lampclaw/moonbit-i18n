@@ -3,7 +3,7 @@
 [中文](README.zh-CN.mbt.md)
 
 `lampclaw/i18n` is a typed, generator-first internationalization workflow for
-MoonBit. Version `0.9.4` contains the runtime, generator, a portable
+MoonBit. Version `0.9.5` contains the runtime, generator, a portable
 `moonx` CLI, and standalone pinned Unicode MF2 syntax/data-model, resolution,
 stable default-function, and public registry APIs.
 Generated application facades currently target JavaScript and use the host's
@@ -16,8 +16,8 @@ embedding or lazy loading, not a second authoring format.
 
 ## Roadmap and status
 
-Version `0.9.4` updates the maintenance baseline to MoonBit `0.10.20+65efd5b93`,
-Node LTS `26.13.1` and Playwright `1.65.1`.
+The unreleased `0.9.5` update moves the maintenance baseline to MoonBit `1.0.0-rc2+ca74ebe6d`,
+Node LTS `26.15.0` and Playwright `1.66.0`.
 It preserves the JavaScript Unicode MF2 candidate frozen in `0.9.0`, including
 the application loader's 10-second deadline, bounded streaming, and retry isolation.
 New scaffolds use the explicit stable
@@ -27,7 +27,7 @@ and `:datetime` require the separately named
 `messageProfile` is error `I18N1003`; legacy standards v1 remains a warned
 migration bridge.
 
-Development after `0.9.4` uses Bun `1.4.4` for JavaScript dependencies and
+Development uses Bun `1.4.5` for JavaScript dependencies and
 package scripts, with committed `bun.lock` and `bun install --frozen-lockfile`.
 Node remains the pinned JavaScript/Intl test host.
 
@@ -53,7 +53,8 @@ and real-consumer acceptance gates must still pass.
 
 ## Install and run the CLI
 
-The registry commands below pin the library and CLI to `0.9.4`.
+The registry commands use the published library and CLI `0.9.4` with
+MoonBit `0.10.20+65efd5b93`. Use the checkout for RC2 and `0.9.5`.
 To evaluate a source checkout, run
 `moon run --target wasm cmd/i18n -- --help` and follow the
 [repository example](examples/rabbita_todo/README.mbt.md).

@@ -5,19 +5,18 @@
 本文档定义 `0.x` Web 发布线的支持范围。只有在这里列出且由发布门槛持续验证的目标，
 才属于受支持目标。
 
-`0.9.4` 维护版本更新 MoonBit、兼容依赖、Node LTS 与浏览器工具。
-受支持 target 集合、公开与生成 API、profile 和 CLI/wire 契约保持不变。下表描述
-`0.9.4` runtime 基线及当前开发工具。发布后的包管理器迁移采用 Bun；
-已发布版本仍对应其验收文档记录的工具链。
+下表描述尚未发布的 `0.9.5` 源码版本。编译器使用候选版，库继续遵循 `0.9.x`
+兼容政策，受支持目标、API、profile、CLI 与数据契约保持不变。
+已发布的 `0.9.4` 使用 MoonBit `0.10.20+65efd5b93` 和 Node `26.13.1`。
 
 ## 支持矩阵
 
 | 界面 | 发布门槛 | 支持级别 |
 |---|---|---|
-| MoonBit 工具链 | archive `0.10.20+65efd5b93`、Moon `0.1.20261104`、moonc `0.10.20` | 固定的兼容性与 CI 发布门槛 |
-| JavaScript runtime | Node.js `26.13.1` | 唯一的服务端/runtime 与产品门槛 |
-| JavaScript 包管理器 | Bun `1.4.4` | 精确 packageManager 版本与冻结 `bun.lock` 安装 |
-| 浏览器 runtime | 锁定 Playwright `1.65.1` 提供的 Chromium、Firefox、WebKit | 生成 facade、上游 MF2 suite、differential case 与应用场景 |
+| MoonBit 工具链 | archive `1.0.0-rc2+ca74ebe6d`、Moon `0.1.20261207`、moonc `1.0.0-rc2` | 固定的兼容性与 CI 发布门槛 |
+| JavaScript runtime | Node.js `26.15.0` | 唯一的服务端/runtime 与产品门槛 |
+| JavaScript 包管理器 | Bun `1.4.5` | 精确 packageManager 版本与冻结 `bun.lock` 安装 |
+| 浏览器 runtime | 锁定 Playwright `1.66.0` 提供的 Chromium、Firefox、WebKit | 生成 facade、上游 MF2 suite、differential case 与应用场景 |
 | CLI 操作系统 | Ubuntu 24.04、macOS 15、Windows 2025 | Wasm `moonx`、Native CLI 和安装 launcher |
 | 可移植 core | Native、Wasm、Wasm-GC、JavaScript | 编译与目标无关行为 |
 | locale-sensitive formatter | JavaScript | 使用宿主 `Intl` 的产品后端 |
@@ -50,7 +49,10 @@ Playwright engine 是可复现的浏览器契约，并不表示支持基于这�
   CI 先将前缀 `#derive(...)` 与编译器对 `Int` 别名使用的 `Int32` 拼写还原为精确的
   `0.9.3` 字节，再应用此前的兼容处理，还原原始 candidate。
 
-parser 与 async 分别固定为 `0.4.8` 和 `0.22.9`。
+库固定 XML `0.6.1`、x `0.5.10`、parser `0.4.10` 和 async `0.22.11`。
+CLI 使用 `moonbitlang/core/path` 并报告路径解析错误。
+仅示例依赖 Rabbita `0.18.0`。`bun run build:browser` 先用 Warren `0.5.0` 构建，
+再用 Bun 压缩 JavaScript。
 `moonbit-community/normalization@0.5.2` 替换原来的 package 坐标，但继续使用相同的
 Unicode 16.0.0 normalization 数据。本次构建迁移不推进 MF2/CLDR/IANA 规范输入。
 当前 Node `Intl` fingerprint 为 ICU 78.3、CLDR 48.0、Unicode 17.0、tz 2026e；

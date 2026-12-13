@@ -1,7 +1,7 @@
 # Contributing
 
-Use toolchain archive `0.10.20+65efd5b93` (Moon `0.1.20261104`, moonc `0.10.20`),
-Node.js LTS `26.13.1`, and Bun `1.4.4` for the engineering and product gates.
+Use toolchain archive `1.0.0-rc2+ca74ebe6d` (Moon `0.1.20261207`, moonc `1.0.0-rc2`),
+Node.js LTS `26.15.0`, and Bun `1.4.5` for the engineering and product gates.
 Dependency versions in `moon.mod` must stay exact. Bun manages JavaScript
 dependencies and package scripts; Node remains the JavaScript/Intl test host.
 Commit `bun.lock` so local and CI installs use the same dependency graph.
@@ -25,6 +25,8 @@ Before submitting a change, run:
 
 ```bash
 moon update
+moon check --deny-warn --target js
+moon test --deny-warn --target native --build-only
 moon info --frozen
 moon fmt --check
 moon check --frozen --deny-warn --target native
@@ -42,6 +44,8 @@ node scripts/check-doc-sync.mjs
 node scripts/check-mf2-requirements.mjs
 node scripts/check-mf2-differential.mjs
 node scripts/check-mf2-profile.mjs
+node scripts/check-contract-snapshot.mjs
+node scripts/version-contract.mjs check
 node scripts/check-benchmarks.mjs
 node scripts/package-smoke.mjs
 moon run --frozen --target wasm cmd/i18n -- check \
@@ -50,8 +54,10 @@ moon run --frozen --target wasm cmd/i18n -- check \
   examples/rabbita_todo/localization/locales \
   examples/rabbita_todo/i18n \
   examples/rabbita_todo/public/i18n
+moon install moonbit-community/warren@0.5.0
 bunx --no-install playwright install chromium firefox webkit
 bun run test:browser
+node scripts/check-web-size.mjs
 ```
 
 Tests should cover the observable success and failure contract. Do not weaken

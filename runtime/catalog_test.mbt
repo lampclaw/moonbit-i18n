@@ -34,7 +34,7 @@ test "catalog v2 preserves the standards-mode message profile" {
   assert_true(
     parsed.compile_messages()
     is Err(
-      "compile_messages exposes only the legacy compiled-message model; use I18n installation for profile unicode-mf2-ldml48.2-js-v2"
+      "compile_messages exposes only the legacy compiled-message model; use I18n installation for profile unicode-mf2-ldml48.2-js-v2",
     ),
   )
 }
@@ -265,7 +265,7 @@ test "catalog parser validates every v2 field and entry shape" {
       prefix + ",\"namespace\":\"bad/name\",\"messages\":{}}",
     )
     is Err(
-      "catalog namespace must contain only ASCII letters, digits, '_', '-' or spaces"
+      "catalog namespace must contain only ASCII letters, digits, '_', '-' or spaces",
     ),
   )
   assert_true(

@@ -74,8 +74,20 @@ fn as_path(value : String) -> @path.Path {
 }
 
 ///|
-fn resolved_path(value : String) -> String {
-  as_path(value).resolve().to_string()
+fn resolved_path(value : String) -> String raise CliError {
+  as_path(value).resolve().to_string() catch {
+    _ => cli_fail("cannot resolve \{value}: current directory unavailable")
+  }
+}
+
+///|
+fn relative_path(base : String, path : String) -> @path.Path raise CliError {
+  as_path(path).relative(base=as_path(base)) catch {
+    _ =>
+      cli_fail(
+        "cannot make \{path} relative to \{base}: current directory unavailable",
+      )
+  }
 }
 
 ///|
@@ -100,11 +112,11 @@ fn is_root_path(value : String) -> Bool {
 }
 
 ///|
-fn path_contains(parent : String, child : String) -> Bool {
+fn path_contains(parent : String, child : String) -> Bool raise CliError {
   if parent == child {
     return true
   }
-  let relative = as_path(child).relative(base=as_path(parent))
+  let relative = relative_path(parent, child)
   let text = relative.to_string()
   if text.is_empty() || relative.is_absolute() {
     return false
@@ -152,7 +164,11 @@ fn valid_nonce(nonce : String) -> Bool {
 }
 
 ///|
-fn transaction_nonce(value : String, target : String, kind : String) -> String? {
+fn transaction_nonce(
+  value : String,
+  target : String,
+  kind : String,
+) -> String? raise CliError {
   if resolved_path(value) != value ||
     path_dirname(value) != path_dirname(target) {
     return None
@@ -741,7 +757,7 @@ fn transaction_journal(package_dir : String) -> String {
 fn generation_lock_directory_from(
   environment : Map[String, String],
   current_directory : String,
-) -> String {
+) -> String raise CliError {
   match environment.get("LAMPCLAW_I18N_STATE_DIR") {
     Some(value) if !value.trim().is_empty() => return resolved_path(value)
     _ => ()
@@ -774,12 +790,15 @@ fn generation_lock_directory_from(
 }
 
 ///|
-fn generation_lock_directory() -> String {
+fn generation_lock_directory() -> String raise CliError {
   generation_lock_directory_from(@env.get_env_vars(), resolved_path("."))
 }
 
 ///|
-fn transaction_lock_path(directory : String, lock_directory : String) -> String {
+fn transaction_lock_path(
+  directory : String,
+  lock_directory : String,
+) -> String raise CliError {
   let digest = @crypto.bytes_to_hex_string(
     @crypto.sha256(@utf8.encode(resolved_path(directory))),
   )
@@ -1179,7 +1198,7 @@ fn format_moonbit_source(source : String) -> String {
 }
 
 ///|
-const CLI_VERSION : String = "0.9.4"
+const CLI_VERSION : String = "0.9.5"
 
 ///|
 fn usage() -> String {
@@ -1187,15 +1206,15 @@ fn usage() -> String {
   (
     #|
     #|usage:
-    #|  moonx lampclaw/i18n/cmd/i18n@0.9.4 scaffold <owner/module> <directory>
-    #|  moonx lampclaw/i18n/cmd/i18n@0.9.4 generate [--allow-partial] <config-file> <schema-file> <locale-dir> <package-dir> <catalog-dir>
-    #|  moonx lampclaw/i18n/cmd/i18n@0.9.4 check [--allow-partial] <config-file> <schema-file> <locale-dir> <package-dir> <catalog-dir>
-    #|  moonx lampclaw/i18n/cmd/i18n@0.9.4 coverage <config-file> <schema-file> <locale-dir>
-    #|  moonx lampclaw/i18n/cmd/i18n@0.9.4 pseudo --message-profile <profile> <schema-file> <source-locale> <source.json> <en-XA|ar-XB> <output.json>
-    #|  moonx lampclaw/i18n/cmd/i18n@0.9.4 export-xliff --message-profile <profile> [--state <exchange-state.json>] <schema-file> <source-locale> <source.json> <target-locale> <target.json|-> <output.xlf>
-    #|  moonx lampclaw/i18n/cmd/i18n@0.9.4 import-xliff --message-profile <profile> [--state-output <exchange-state.json>] [--report-output <report.json>] [--id-migrations <map.json>] <schema-file> <source-locale> <source.json> <target-locale> <input.xlf> <output.json>
-    #|  moonx lampclaw/i18n/cmd/i18n@0.9.4 import-i18next --message-profile <profile> <schema-file> <locale> <input.json> <output.json> <report.json>
-    #|  moonx lampclaw/i18n/cmd/i18n@0.9.4 import-arb --message-profile <profile> <schema-file> <locale> <input.arb> <output.json> <report.json>
+    #|  moonx lampclaw/i18n/cmd/i18n@0.9.5 scaffold <owner/module> <directory>
+    #|  moonx lampclaw/i18n/cmd/i18n@0.9.5 generate [--allow-partial] <config-file> <schema-file> <locale-dir> <package-dir> <catalog-dir>
+    #|  moonx lampclaw/i18n/cmd/i18n@0.9.5 check [--allow-partial] <config-file> <schema-file> <locale-dir> <package-dir> <catalog-dir>
+    #|  moonx lampclaw/i18n/cmd/i18n@0.9.5 coverage <config-file> <schema-file> <locale-dir>
+    #|  moonx lampclaw/i18n/cmd/i18n@0.9.5 pseudo --message-profile <profile> <schema-file> <source-locale> <source.json> <en-XA|ar-XB> <output.json>
+    #|  moonx lampclaw/i18n/cmd/i18n@0.9.5 export-xliff --message-profile <profile> [--state <exchange-state.json>] <schema-file> <source-locale> <source.json> <target-locale> <target.json|-> <output.xlf>
+    #|  moonx lampclaw/i18n/cmd/i18n@0.9.5 import-xliff --message-profile <profile> [--state-output <exchange-state.json>] [--report-output <report.json>] [--id-migrations <map.json>] <schema-file> <source-locale> <source.json> <target-locale> <input.xlf> <output.json>
+    #|  moonx lampclaw/i18n/cmd/i18n@0.9.5 import-i18next --message-profile <profile> <schema-file> <locale> <input.json> <output.json> <report.json>
+    #|  moonx lampclaw/i18n/cmd/i18n@0.9.5 import-arb --message-profile <profile> <schema-file> <locale> <input.arb> <output.json> <report.json>
   )
 }
 
@@ -1253,7 +1272,7 @@ fn valid_module_name(name : String) -> Bool {
 ///|
 fn scaffold_moon_mod(module_name : String) -> String {
   "name = \"\{module_name}\"\n\n" +
-  "version = \"0.9.4\"\n\n" +
+  "version = \"0.9.5\"\n\n" +
   "preferred_target = \"js\"\n\n" +
   "import {\n  \"lampclaw/i18n@\{CLI_VERSION}\",\n}\n"
 }
@@ -1577,8 +1596,8 @@ fn sha256_text(source : String) -> String {
 }
 
 ///|
-fn manifest_path(root : String, path : String) -> String {
-  let relative = as_path(resolved_path(path)).relative(base=as_path(root))
+fn manifest_path(root : String, path : String) -> String raise CliError {
+  let relative = relative_path(root, resolved_path(path))
   let value = relative.to_string().replace_all(old="\\", new="/")
   if value.is_empty() {
     "."

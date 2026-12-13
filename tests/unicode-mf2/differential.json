@@ -3,7 +3,7 @@
   "reference": {
     "package": "messageformat",
     "version": "4.1.0",
-    "runtime": "Node 26.13.1"
+    "runtime": "Node 26.15.0"
   },
   "cases": [
     {"id": "literal", "classification": "exact", "locale": "en-US", "bidiIsolation": "none", "source": "Hello, MoonBit!"},

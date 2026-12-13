@@ -11,26 +11,29 @@ Historical tag-verification records below describe the checks performed at the
 time; those references were removed on 2026-10-14. Their full commit SHAs and
 archive checksums remain the release identities.
 
-The current toolchain update uses version `0.9.4`. Before future releases,
+The current development version is `0.9.5`. See the
+[local maintenance results](releases/0.9.5-maintenance.md).
+Registry install examples and the
+verification request stay on published `0.9.4` until publication is verified.
+Refresh those pins and the changelog together after acceptance. Before future releases,
 select the next unused patch version and synchronize the CLI, manifests,
 generated output, and bilingual documentation with `scripts/version-contract.mjs`.
-Moon `0.1.20261104` (`940aa18`) with `mooncake-bin 0.1.20261030` (`dbeb239`)
-has a reviewed status-only dry-run response: it must exit zero, pass both
-archive checks, and print `202 Accepted`. It no longer prints the older
-version-specific success detail. This exact pair has no exit-status exception.
+Moon `0.1.20261207` (`454d7df`) bundles `mooncake-bin 0.1.20261201` (`1d347dc`).
+This pair has no reviewed dry-run exception. Require exit zero and the complete
+response including the version-specific detail. Stop to review any new response.
 
 Before publishing, the reviewed release commit must be clean, pushed to
 `origin/main`, and green in every required Test job. Run the full quality and
-package gates below with archive `0.10.20+65efd5b93` (Moon
-`0.1.20261104`, moonc `0.10.20`), its bundled publishing client, Node.js LTS
-`26.13.1`, and Bun `1.4.4`. Install JavaScript dependencies from `bun.lock`
+package gates below with archive `1.0.0-rc2+ca74ebe6d` (Moon
+`0.1.20261207`, moonc `1.0.0-rc2`), its bundled publishing client, Node.js LTS
+`26.15.0`, and Bun `1.4.5`. Install JavaScript dependencies from `bun.lock`
 with `bun install --frozen-lockfile`. Verify `moon whoami` is `lampclaw`, then run
 `node scripts/publish-dry-run.mjs`. The observed client pairs listed below
 return 255 after a successful dry run, including Moon `0.1.20261012` with
 `mooncake-bin 0.1.20260911`. That exception is limited to the exact recorded
 pairs and requires both archive checks, exact `202 Accepted`, and the
-version-specific success detail. The current exact pair uses the reviewed
-status-only rule above; other client pairs must exit zero and provide the detail.
+version-specific success detail. Only the historical `0.9.4` pair documented
+below has a reviewed status-only rule.
 The helper rejects every other non-zero status or incomplete
 response; never treat 255 as a general success code.
 
@@ -144,7 +147,7 @@ from the published archive.
 ## Quality gates
 
 - [ ] Run the complete command list in `CONTRIBUTING.md` with the pinned
-      MoonBit toolchain and Node.js 26.13.1.
+      MoonBit toolchain and Node.js 26.15.0.
 - [ ] Run the portable CLI test matrix on Ubuntu, macOS, and Windows for both
       Wasm and native targets where supported by the runner.
 - [ ] Confirm runtime coverage is at least 90%, generator and CLI coverage are

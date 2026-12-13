@@ -2,10 +2,10 @@
 
 [中文](message-profile-migration.zh-CN.mbt.md)
 
-The `0.9.4` toolchain maintenance also needs no message-profile migration.
-Regenerate bindings with the same-version CLI to use prefix `#derive(...)`
-syntax for MoonBit `0.10.20` while preserving the existing derived methods. The registry examples below pin both the library
-and CLI to `0.9.4`; see the support policy for the current build baseline.
+The `0.9.5` RC2 toolchain update needs no message-profile migration.
+Test the development version with the local CLI and library together.
+The registry examples below use published `0.9.4` with MoonBit `0.10.20+65efd5b93`.
+Use the matching CLI to regenerate bindings for each version.
 
 Version `0.9.0` makes the message contract explicit and separates stable MF2
 from experimental date/time behavior. Version `0.9.2` fixes chunk-only locale

@@ -84,6 +84,12 @@ test "strict BCP 47 canonicalization applies pinned IANA mappings" {
   assert_eq(@runtime.canonicalize_locale_tag("iw-BU"), Ok("he-MM"))
   assert_eq(@runtime.canonicalize_locale_tag("zh-cmn-Hant"), Ok("cmn-Hant"))
   assert_eq(@runtime.canonicalize_locale_tag("zh-yue-HK"), Ok("yue-HK"))
+  assert_eq(@runtime.canonicalize_locale_tag("AR-AAO-DZ"), Ok("aao-DZ"))
+  assert_eq(@runtime.canonicalize_locale_tag("ms-zsm-MY"), Ok("zsm-MY"))
+  guard @runtime.canonicalize_locale_tag("ar-zsm") is Err(mismatch) else {
+    fail("extlang with an incorrect registered prefix was accepted")
+  }
+  assert_eq(mismatch.code, LocaleInvalidExtlangCode)
   assert_eq(@runtime.canonicalize_locale_tag("i-klingon"), Ok("tlh"))
   assert_eq(@runtime.canonicalize_locale_tag("I-DEFAULT"), Ok("i-default"))
   assert_eq(@runtime.BCP47_REGISTRY_DATE, "2026-08-08")

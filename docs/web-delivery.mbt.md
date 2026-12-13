@@ -181,6 +181,14 @@ with Warren `0.4.5`, measures 522,480 raw bytes and 149,178 gzip bytes on
 bytes and 14,662 gzip bytes of headroom. Chunk and manifest sizes are unchanged.
 Future build upgrades must account for the small remaining raw-JavaScript margin.
 
+For the `0.9.5` checkout, run `bun run build:browser` followed by
+`node scripts/check-web-size.mjs` from the repository root. MoonBit RC2,
+Rabbita `0.18.0` and Warren `0.5.0` initially produced 540,654 bytes.
+Compact tables generated from the same IANA snapshot reduced this to 525,305.
+The final Bun `1.4.5` minification step brings the tested application to
+520,716 raw bytes and 148,830 gzip bytes. The 512 KiB / 160 KiB ceilings
+and all catalog budgets are unchanged.
+
 No framework-specific package is introduced in 0.4. The current evidence does
 not yet show two independent consumers needing the same owned lifecycle
 adapter and a dedicated maintainer.

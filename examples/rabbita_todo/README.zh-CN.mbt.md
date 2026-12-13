@@ -5,7 +5,7 @@
 这个浏览器示例基于 Rabbita 官方 Todo，展示完整的生成优先工作流。应用的维护源码
 导入自己的生成 package 和应用拥有的浏览器 adapter，不直接导入 i18n runtime。
 
-此示例使用 `0.9.4` 维护版本。下方命令使用匹配的本地 CLI，便于源码 checkout 重新生成产物。
+此示例使用 `0.9.5` 维护版本。下方命令使用匹配的本地 CLI，便于源码 checkout 重新生成产物。
 
 ## 生成与校验
 
@@ -39,19 +39,21 @@ function 的应用应改用 stable `unicode-mf2-ldml48.2-js-v2`。
 ~~~bash
 bun install --frozen-lockfile
 cd examples/rabbita_todo
-moon install moonbit-community/warren@0.4.5
+moon install moonbit-community/warren@0.5.0
 warren dev --browser-entry main
 ~~~
 
-release 构建：
+在仓库根目录完成发布构建。Bun 会进一步压缩 Warren 的产物，体积检查和浏览器测试
+均使用最终文件。
 
 ~~~bash
-warren build --browser-entry main --dist dist
+bun run build:browser
+node scripts/check-web-size.mjs
 ~~~
 
-Warren `0.4.5` 在 release 构建中使用随工具固定的 Evol minifier。当前 `0.9.4`
-示例的浏览器验收固定 Node LTS `26.13.1` 和 Playwright `1.65.1`；
-开发使用 Bun `1.4.4` 与提交到仓库的 `bun.lock`。
+Warren `0.5.0` 在 release 构建中使用随工具固定的 Evol minifier。当前 `0.9.5`
+示例的浏览器验收固定 Node LTS `26.15.0` 和 Playwright `1.66.0`；
+开发使用 Bun `1.4.5` 与提交到仓库的 `bun.lock`。
 
 ## 架构
 

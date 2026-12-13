@@ -1,4 +1,17 @@
 ///|
+// Generated IANA keys and values contain only alphanumerics and hyphens.
+fn bcp47_table(data : String) -> Map[String, String] {
+  let table = Map([])
+  for pair in data.split(" ") {
+    guard pair.split_once("=") is Some((key, value)) else {
+      abort("invalid generated BCP 47 mapping")
+    }
+    table[key.to_owned()] = value.to_owned()
+  }
+  table
+}
+
+///|
 /// Stable category for strict BCP 47 processing failures.
 #derive(Eq, Debug)
 pub(all) enum LocaleErrorCode {
@@ -88,7 +101,7 @@ pub fn canonicalize_locale_tag(tag : String) -> Result[String, LocaleError] {
     }
   }
   let lower = tag.to_lower()
-  match bcp47_preferred_whole_tag(lower) {
+  match bcp47_whole_tags.get(lower) {
     Some(preferred) => return canonicalize_locale_tag(preferred)
     None => ()
   }
@@ -138,7 +151,9 @@ pub fn canonicalize_locale_tag(tag : String) -> Result[String, LocaleError] {
     )
   }
   let original_language = parts[0].to_lower()
-  let mut language = bcp47_preferred_language(original_language)
+  let mut language = bcp47_languages
+    .get(original_language)
+    .unwrap_or(original_language)
   let mut cursor = 1
   let extlangs : Array[String] = []
   if original_language.length() <= 3 {
@@ -161,9 +176,7 @@ pub fn canonicalize_locale_tag(tag : String) -> Result[String, LocaleError] {
   }
   if extlangs.length() == 1 {
     let extlang = extlangs[0]
-    let prefix = bcp47_extlang_prefix(extlang)
-    let preferred = bcp47_extlang_preferred(extlang)
-    if prefix != Some(original_language) || preferred is None {
+    if bcp47_extlang_prefixes.get(extlang) != Some(original_language) {
       return Err(
         locale_error(
           LocaleInvalidExtlangCode,
@@ -172,8 +185,7 @@ pub fn canonicalize_locale_tag(tag : String) -> Result[String, LocaleError] {
         ),
       )
     }
-    guard preferred is Some(value) else { abort("checked extlang preferred") }
-    language = value.to_lower()
+    language = extlang
   }
   let mut script : String? = None
   if cursor < parts.length() && bcp47_valid_script(parts[cursor]) {

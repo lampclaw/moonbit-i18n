@@ -15,12 +15,13 @@ const read = path => readFile(new URL(path, root), "utf8");
 const fixture = JSON.parse(await read("tests/unicode-mf2/differential.json"));
 const update = process.argv.includes("--update");
 
-assert.equal(process.versions.node.split(".")[0], "26", "differential tests support Node 26 only");
+const current = JSON.parse(await read("docs/contracts/current-toolchain.json"));
+assert.equal(process.versions.node, current.javascriptHost.node, "use the pinned Node host");
 assert.equal(fixture.fixtureVersion, 2);
 assert.deepEqual(fixture.reference, {
   package: "messageformat",
-  version: "4.1.0",
-  runtime: "Node 26.13.1",
+  version: current.messageformat,
+  runtime: `Node ${process.versions.node}`,
 });
 
 function parameterValues(parameters = {}) {

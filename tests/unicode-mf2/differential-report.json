@@ -5,10 +5,10 @@
   "reference": {
     "package": "messageformat",
     "version": "4.1.0",
-    "runtime": "Node 26.13.1"
+    "runtime": "Node 26.15.0"
   },
   "host": {
-    "node": "26.13.1",
+    "node": "26.15.0",
     "icu": "78.3",
     "cldr": "48.0",
     "unicode": "17.0",

@@ -7,7 +7,7 @@ complete generator-first workflow. Maintained application source imports its
 own generated package and application-owned browser adapter; it does not
 import the i18n runtime.
 
-This example uses the `0.9.4` maintenance version. The commands below use the
+This example uses the `0.9.5` maintenance version. The commands below use the
 matching local CLI so source checkouts can regenerate their own artifacts.
 
 ## Generate and validate
@@ -45,19 +45,21 @@ different profile. Applications without date/time functions should use stable
 ~~~bash
 bun install --frozen-lockfile
 cd examples/rabbita_todo
-moon install moonbit-community/warren@0.4.5
+moon install moonbit-community/warren@0.5.0
 warren dev --browser-entry main
 ~~~
 
-For a release build:
+Run the complete release build from the repository root. Bun minifies the
+Warren output before the size check and browser tests.
 
 ~~~bash
-warren build --browser-entry main --dist dist
+bun run build:browser
+node scripts/check-web-size.mjs
 ~~~
 
-Warren `0.4.5` bundles its pinned Evol minifier for release builds. The current
-browser acceptance gates for the `0.9.4` example pin Node LTS `26.13.1` and
-Playwright `1.65.1`; development uses Bun `1.4.4` and committed `bun.lock`.
+Warren `0.5.0` bundles its pinned Evol minifier for release builds. The current
+browser acceptance gates for the `0.9.5` example pin Node LTS `26.15.0` and
+Playwright `1.66.0`; development uses Bun `1.4.5` and committed `bun.lock`.
 
 ## Architecture
 

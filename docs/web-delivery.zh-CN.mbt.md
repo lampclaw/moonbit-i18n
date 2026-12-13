@@ -164,5 +164,11 @@ MoonBit `0.10.15+943464bfa`、Rabbita `0.16.5`、Warren `0.4.5`（内置 Evol mi
 512 KiB / 160 KiB 上限，余量分别为 1,808 和 14,662 字节。Chunk 与 manifest 体积
 保持不变；后续构建升级须关注较小的 raw JavaScript 余量。
 
+在 `0.9.5` 源码根目录依次运行 `bun run build:browser` 和
+`node scripts/check-web-size.mjs`。MoonBit RC2、Rabbita `0.18.0` 和 Warren `0.5.0`
+首次构建得到 540,654 字节。从同一 IANA 快照生成紧凑查找表后降至 525,305 字节。
+Bun `1.4.5` 最终压缩后，浏览器测试使用的应用为 520,716 字节，gzip 后为
+148,830 字节。512 KiB / 160 KiB 上限及全部语言包预算保持不变。
+
 0.4 不新增 framework-specific package：目前还没有两个独立消费者需要同一套
 lifecycle adapter、且有明确维护者负责它的证据。

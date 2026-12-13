@@ -1,11 +1,11 @@
 name = "lampclaw/i18n_rabbita_todo"
 
-version = "0.9.4"
+version = "0.9.5"
 
 import {
-  "lampclaw/i18n@0.9.4",
-  "moonbit-community/rabbita@0.17.0",
-  "moonbitlang/x@0.5.7",
+  "lampclaw/i18n@0.9.5",
+  "moonbit-community/rabbita@0.18.0",
+  "moonbitlang/x@0.5.10",
 }
 
 readme = "README.mbt.md"

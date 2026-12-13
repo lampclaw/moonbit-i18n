@@ -111,7 +111,7 @@ enum Msg {
     Int32,
     @app_i18n.Locale,
     @app_i18n.CatalogNamespace,
-    Result[String, Error]
+    Result[String, Error],
   )
 }
 

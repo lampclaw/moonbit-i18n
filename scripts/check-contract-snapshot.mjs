@@ -40,7 +40,21 @@ assert(maintenance.schemaVersion === 1, "unsupported toolchain maintenance recor
 assert(maintenance.candidateSnapshot === path, "maintenance candidate snapshot drifted");
 assert(maintenance.toolchain === "0.10.15+943464bfa", "maintenance toolchain drifted");
 assert(current.schemaVersion === 1, "unsupported current toolchain record");
-assert(current.toolchain === "0.10.20+65efd5b93", "current toolchain drifted");
+assert(current.release === releaseVersion, "toolchain record version drifted");
+assert(current.toolchain === "1.0.0-rc2+ca74ebe6d", "current toolchain drifted");
+for (const workflow of ["test", "registry-smoke"]) {
+  const lines = read(`.github/workflows/${workflow}.yml`).split(/\r?\n/u);
+  const pins = {
+    MOONBIT_TOOLCHAIN: current.toolchain,
+    MOON_VERSION: current.moon,
+    MOONC_VERSION: current.toolchain.split("+")[0],
+    NODE_VERSION: current.javascriptHost.node,
+  };
+  if (workflow === "test") pins.BUN_VERSION = current.bun;
+  for (const [key, value] of Object.entries(pins)) {
+    assert(lines.includes(`  ${key}: ${value}`), `${workflow} workflow: ${key} drifted`);
+  }
+}
 assert(current.candidateSnapshot === path, "current candidate snapshot drifted");
 assert(current.previousToolchain === "docs/contracts/0.9.3-toolchain.json", "previous toolchain record drifted");
 assert(
@@ -125,7 +139,8 @@ for (const [name, value] of Object.entries(snapshot.wireContracts ?? {})) {
 }
 
 assert(
-  cliPackage.includes(`bin_name: \"${snapshot.cli.binary}\"`),
+  cliPackage.includes('pkgtype(kind: "executable")') &&
+    cli.includes(`println("${snapshot.cli.binary} \\{CLI_VERSION}")`),
   "CLI binary name drifted",
 );
 assert(

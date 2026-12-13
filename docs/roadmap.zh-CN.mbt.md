@@ -14,7 +14,7 @@
 `lampclaw/i18n` 的目标是成为 MoonBit 原生、生成优先、类型安全、标准驱动的国际化
 基础设施，具有可移植核心和可替换的目标平台 formatter。
 
-`0.9.4` 维护版本已经超出原型阶段，并保持 `0.9.0` 冻结的 1.0 candidate 基线：
+`0.9.5` 开发版保持 `0.9.0` 冻结的 1.0 candidate 基线。
 
 - 应用代码使用生成的类型安全 MoonBit facade，而不是裸字符串消息 ID；
 - schema、locale 资源、生成源码、catalog 和所有权 manifest 构成确定性的 authoring
@@ -350,6 +350,11 @@ conformance、浏览器、打包与 registry 门禁。
 `bun.lock` 并在 CI 中使用冻结安装。这项工具调整服务于同一 `0.9.x` 兼容性里程碑。
 Node 继续作为固定的 JavaScript/Intl 测试宿主，MF2 differential 与浏览器门槛继续
 适用。已发布 `0.9.4` 的验收记录保留其原始工具链。
+
+尚未发布的 `0.9.5` 在开发和 CI 中采用 MoonBit `1.0.0-rc2+ca74ebe6d`。
+Node LTS `26.15.0`、Bun `1.4.5`、Playwright `1.66.0` 和更新后的 Rabbita 示例
+沿用四后端与浏览器验收标准。紧凑的 IANA 查找表和 Bun 最终压缩让示例保持在
+原有 Web 体积预算内。冻结 API 和标准输入保持不变。RC2 尚未满足上游正式发布的前提。
 
 维护中的 Rabbita 应用因有意使用 Draft function 而选择 experimental datetime profile；
 不使用 Draft function 的稳定 consumer 迁移到 v2。原始 `0.9.0` candidate 发布门槛

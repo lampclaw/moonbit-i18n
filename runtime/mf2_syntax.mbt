@@ -147,7 +147,7 @@ pub(all) enum Mf2MessageModel {
   Mf2SelectMessage(
     Array[Mf2ModelDeclaration],
     Array[String],
-    Array[Mf2ModelVariant]
+    Array[Mf2ModelVariant],
   )
 }
 

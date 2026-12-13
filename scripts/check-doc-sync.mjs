@@ -113,7 +113,21 @@ for (const source of [webDelivery, webDeliveryZh]) {
 }
 
 const changelog = await read("CHANGELOG.md");
-assert.ok(changelog.includes(`## [${version}] - `));
+const published = /^## \[(0\.\d+\.\d+)\] - \d{4}-\d{2}-\d{2}$/mu.exec(changelog)?.[1];
+assert.ok(published, "missing latest published version");
+if (published !== version) {
+  const unreleased = changelog.split(/## \[Unreleased\]\r?\n/u)[1]?.split(/\r?\n## \[/u)[0];
+  assert.ok(unreleased?.includes(`\`${version}\``), "missing development version");
+}
+for (const source of [readme, readmeZh, migration, migrationZh]) {
+  for (const name of ["lampclaw/i18n", "lampclaw/i18n/cmd/i18n"]) {
+    const pins = source.split(name + "@").slice(1);
+    assert.ok(
+      pins.length > 0 && pins.every(pin => /^[\w.+-]+/u.exec(pin)?.[0] === published),
+      `registry examples must use ${name}@${published}`,
+    );
+  }
+}
 for (const code of ["I18N1003", "I18N1004", "I18N3003", "I18N3004"]) {
   assert.ok(changelog.includes(code), `CHANGELOG missing ${code}`);
 }

@@ -349,8 +349,7 @@ fn main {
     installDir,
     process.platform === "win32" ? "i18n.exe" : "i18n",
   );
-  // Moon 0.1.20261104 installs native executables under the package directory
-  // name, ignoring the legacy bin_name/bin_target fields used by binary deps.
+  // Moon names the executable after its package directory. Preserve the CLI name.
   assert.ok(existsSync(installed), `native executable is missing: ${installed}`);
   const launcher = join(installDir, process.platform === "win32" ? "moon-i18n.exe" : "moon-i18n");
   renameSync(installed, launcher);

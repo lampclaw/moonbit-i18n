@@ -91,7 +91,7 @@ test "CLI accepts direct commands, help, and version" {
     "generate", "config",
   ])
   let help = usage()
-  assert_true(help.contains("moonx lampclaw/i18n/cmd/i18n@0.9.4"))
+  assert_true(help.contains("moonx lampclaw/i18n/cmd/i18n@0.9.5"))
   assert_true(help.contains("scaffold <owner/module> <directory>"))
   assert_true(help.contains("<package-dir> <catalog-dir>"))
 }
@@ -239,10 +239,49 @@ test "generation lock state directory follows portable environment precedence" {
 }
 
 ///|
+test "manifest paths normalize aliases and preserve sibling boundaries" {
+  let root = resolved_path("_build/manifest-paths")
+  let package_dir = path_join(root, "i18n")
+  let alternate = path_join(root, "other/../i18n")
+  assert_eq(resolved_path(alternate), package_dir)
+  assert_eq(manifest_path(package_dir, alternate), ".")
+  assert_eq(
+    manifest_path(root, path_join(alternate, "generated.mbt")),
+    "i18n/generated.mbt",
+  )
+  assert_false(path_contains(package_dir, path_join(root, "i18n-backup")))
+  assert_eq(
+    transaction_lock_path(alternate, root),
+    transaction_lock_path(package_dir, root),
+  )
+}
+
+///|
 test "transaction path and artifact validation rejects unsafe inputs" {
   let root = resolved_path("_build/transaction-validation")
   let package_dir = path_join(root, "package")
   let catalog_dir = path_join(path_join(root, "public"), "catalogs")
+  let transaction : GeneratedTransaction = {
+    package_dir,
+    catalog_dir,
+    code: "",
+    package_manifest: "",
+    generation_manifest: "",
+    catalog_names: [],
+    catalog_contents: [],
+  }
+  expect_transaction_error(
+    { ..transaction, package_dir: path_join(catalog_dir, "nested"), },
+    "distinct dedicated directories",
+  )
+  expect_transaction_error(
+    { ..transaction, package_manifest: "a".repeat(64 * 1024 + 1), },
+    "generated package manifest exceeds",
+  )
+  expect_transaction_error(
+    { ..transaction, generation_manifest: "a".repeat(1024 * 1024 + 1), },
+    "generation manifest exceeds",
+  )
   assert_true(path_contains(root, root))
   assert_true(path_contains(root, package_dir))
   assert_false(path_contains(package_dir, root))

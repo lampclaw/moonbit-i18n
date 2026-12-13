@@ -1,6 +1,6 @@
 name = "lampclaw/i18n"
 
-version = "0.9.4"
+version = "0.9.5"
 
 preferred_target = "native"
 
@@ -18,8 +18,8 @@ description = "Typed internationalization, MF2 formatting, and catalog tooling f
 
 import {
   "Milky2018/xml@0.6.1",
-  "moonbitlang/x@0.5.7",
-  "moonbitlang/parser@0.4.8",
-  "moonbitlang/async@0.22.9",
+  "moonbitlang/x@0.5.10",
+  "moonbitlang/parser@0.4.10",
+  "moonbitlang/async@0.22.11",
   "moonbit-community/normalization@0.5.2",
 }
