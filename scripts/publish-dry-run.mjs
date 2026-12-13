@@ -71,12 +71,18 @@ const archiveValidationPassed =
   output.includes("validating packaged zip:") &&
   output.includes("running moon check on extracted package") &&
   passedChecks >= 2;
-// This exact newer client pair was observed exiting zero after the two archive
-// checks and 202 Accepted, without printing the older response-detail text.
-// The command above is always --dry-run; no non-zero exit is allowed here.
+// Both reviewed clients omit the version-specific detail on success.
+// Check the archive identity before accepting a status-only dry run.
+const archiveName = `${moduleName.replaceAll("/", "-")}-${version}.zip`;
+const archive = resolve(root, "_build", "publish", archiveName);
 const verifiedStatusOnlyResponse = result.status === 0 &&
-  moonVersion.includes("moon 0.1.20261104 (940aa18 ") &&
-  mooncakeVersion.includes("mooncake-bin 0.1.20261030 (dbeb239 ");
+  output.split(/\r?\n/u).includes(`validating packaged zip: ${archive}`) &&
+  output.split(/\r?\n/u).includes(expectedStatus) && (
+    (moonVersion.includes("moon 0.1.20261104 (940aa18 ") &&
+      mooncakeVersion.includes("mooncake-bin 0.1.20261030 (dbeb239 ")) ||
+    (moonVersion.includes("moon 0.1.20261207 (454d7df ") &&
+      mooncakeVersion.includes("mooncake-bin 0.1.20261201 (1d347dc "))
+  );
 const registryConfirmed =
   output.includes(expectedStatus) &&
   (output.includes(expectedDetail) || verifiedStatusOnlyResponse);
@@ -98,8 +104,6 @@ if (result.status !== 0 && !verifiedExitMismatch) {
   throw new Error(`moon publish --dry-run exited with status ${result.status}`);
 }
 
-const archiveName = `${moduleName.replaceAll("/", "-")}-${version}.zip`;
-const archive = resolve(root, "_build", "publish", archiveName);
 if (!existsSync(archive)) {
   throw new Error(`publish archive is missing: ${archive}`);
 }

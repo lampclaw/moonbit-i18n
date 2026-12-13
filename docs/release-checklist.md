@@ -19,8 +19,9 @@ Refresh those pins and the changelog together after acceptance. Before future re
 select the next unused patch version and synchronize the CLI, manifests,
 generated output, and bilingual documentation with `scripts/version-contract.mjs`.
 Moon `0.1.20261207` (`454d7df`) bundles `mooncake-bin 0.1.20261201` (`1d347dc`).
-This pair has no reviewed dry-run exception. Require exit zero and the complete
-response including the version-specific detail. Stop to review any new response.
+This pair returns a status-only dry-run confirmation. Require exit zero, the
+expected archive path, both validation checks and the exact `202 Accepted`
+status. Stop to review any new response.
 
 Before publishing, the reviewed release commit must be clean, pushed to
 `origin/main`, and green in every required Test job. Run the full quality and
@@ -32,8 +33,8 @@ with `bun install --frozen-lockfile`. Verify `moon whoami` is `lampclaw`, then r
 return 255 after a successful dry run, including Moon `0.1.20261012` with
 `mooncake-bin 0.1.20260911`. That exception is limited to the exact recorded
 pairs and requires both archive checks, exact `202 Accepted`, and the
-version-specific success detail. Only the historical `0.9.4` pair documented
-below has a reviewed status-only rule.
+version-specific success detail. Only the exact `0.9.4` and `0.9.5` client
+pairs documented below have a reviewed status-only rule.
 The helper rejects every other non-zero status or incomplete
 response; never treat 255 as a general success code.
 
@@ -59,6 +60,15 @@ registry URL, publish timestamps/status, and known limitations under
 If a defect is found after the registry accepted a version, fix it in the next
 SemVer patch. Published Mooncakes versions and recorded release identities must never
 be overwritten.
+
+## `0.9.5` publish-client observation on 2026-12-14
+
+For commit `487734e52bf964851931d562eefe849fac77e2f8`, Moon `0.1.20261207`
+(`454d7df`) with `mooncake-bin 0.1.20261201` (`1d347dc`) passed the source and
+extracted package checks, printed `Server status: 202 Accepted` without the
+older detail and exited zero. The archive SHA-256 matched the package smoke
+test. Registry metadata still reported `0.9.4`. This observation covers
+`--dry-run` only. The release commit needs its own successful preflight.
 
 ## `0.9.4` pinned publish-client observation — 2026-11-16
 
