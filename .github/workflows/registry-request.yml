@@ -12,6 +12,6 @@ jobs:
   registry:
     uses: ./.github/workflows/registry-smoke.yml
     with:
-      version: "0.9.4"
-      revision: "fa2871c8cbc3edc07cf8175919defeee52096873"
-      archive_sha256: "f0a032f81b3a8c8673bab63eab608ef27ce0afb804c6aea825f078d6fa587bf9"
+      version: "0.9.5"
+      revision: "aec597abab6998a208ae8cd528348cf156a97b4d"
+      archive_sha256: "61d809bc4ef14acb98ce5aeac4691dc2c1a144067b84469260757edddff5ebe1"
