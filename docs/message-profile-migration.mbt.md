@@ -3,8 +3,7 @@
 [中文](message-profile-migration.zh-CN.mbt.md)
 
 The `0.9.5` RC2 toolchain update needs no message-profile migration.
-Test the development version with the local CLI and library together.
-The registry examples below use published `0.9.4` with MoonBit `0.10.20+65efd5b93`.
+The registry examples below use `0.9.5` with MoonBit `1.0.0-rc2+ca74ebe6d`.
 Use the matching CLI to regenerate bindings for each version.
 
 Version `0.9.0` makes the message contract explicit and separates stable MF2
@@ -59,7 +58,7 @@ closed.
 3. If any are intentional, choose
    `unicode-mf2-ldml48.2-js-v2+experimental-datetime-v1` and record that the
    authoring surface may change when Unicode stabilizes those functions.
-4. Upgrade the library and CLI together to `0.9.4`, then regenerate bindings,
+4. Upgrade the library and CLI together to `0.9.5`, then regenerate bindings,
    the generation manifest, the deployment manifest, and every catalog chunk
    in one change.
 5. Run `check`, JavaScript tests, browser/application tests, and the production
@@ -95,18 +94,18 @@ exports `MESSAGE_PROFILE` for diagnostics and deployment metadata.
 ## Verification commands
 
 ~~~bash
-moon add lampclaw/i18n@0.9.4
-moon install lampclaw/i18n/cmd/i18n@0.9.4 --bin ./bin
+moon add lampclaw/i18n@0.9.5
+moon install lampclaw/i18n/cmd/i18n@0.9.5 --bin ./bin
 
-moonx lampclaw/i18n/cmd/i18n@0.9.4 generate \
+moonx lampclaw/i18n/cmd/i18n@0.9.5 generate \
   localization/config.json localization/schema.json localization/locales \
   i18n public/i18n
 
-moonx lampclaw/i18n/cmd/i18n@0.9.4 check \
+moonx lampclaw/i18n/cmd/i18n@0.9.5 check \
   localization/config.json localization/schema.json localization/locales \
   i18n public/i18n
 
-moonx lampclaw/i18n/cmd/i18n@0.9.4 pseudo \
+moonx lampclaw/i18n/cmd/i18n@0.9.5 pseudo \
   --message-profile unicode-mf2-ldml48.2-js-v2 \
   localization/schema.json en-US localization/locales/en-US.json \
   en-XA localization/locales/en-XA.json

@@ -5,7 +5,7 @@
 This document defines the supported `0.x` Web release line. A target is supported
 only when it is named here and exercised by the release gates.
 
-The matrix describes the unreleased `0.9.5` checkout. The compiler is a
+The matrix describes the `0.9.5` release. The compiler is a
 release candidate. The library stays on the `0.9.x` compatibility line with
 unchanged targets, APIs, profiles, CLI and wire contracts. Published `0.9.4`
 uses MoonBit `0.10.20+65efd5b93` and Node `26.13.1`.

@@ -18,7 +18,7 @@ release. A planned item never authorizes a conformance claim.
 standards-driven internationalization infrastructure with a portable core and
 replaceable target formatters.
 
-The `0.9.5` development version preserves the
+The `0.9.5` maintenance release preserves the
 1.0 candidate baseline frozen in `0.9.0`:
 
 - application code consumes a generated, typed MoonBit facade instead of raw
@@ -438,7 +438,7 @@ change serves the same `0.9.x` compatibility milestone. Node stays the pinned
 JavaScript/Intl test host, and all MF2 differential and browser gates remain
 required. The published `0.9.4` acceptance record retains its original tooling.
 
-The unreleased `0.9.5` work adopts MoonBit `1.0.0-rc2+ca74ebe6d` for
+The `0.9.5` release adopts MoonBit `1.0.0-rc2+ca74ebe6d` for
 development and CI. Node LTS `26.15.0`, Bun `1.4.5`, Playwright `1.66.0`
 and the updated Rabbita example retain the same four-target and browser gates.
 Compact IANA lookup tables and a final Bun minification step keep the example

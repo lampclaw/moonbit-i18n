@@ -16,7 +16,7 @@ embedding or lazy loading, not a second authoring format.
 
 ## Roadmap and status
 
-The unreleased `0.9.5` update moves the maintenance baseline to MoonBit `1.0.0-rc2+ca74ebe6d`,
+Version `0.9.5` moves the maintenance baseline to MoonBit `1.0.0-rc2+ca74ebe6d`,
 Node LTS `26.15.0` and Playwright `1.66.0`.
 It preserves the JavaScript Unicode MF2 candidate frozen in `0.9.0`, including
 the application loader's 10-second deadline, bounded streaming, and retry isolation.
@@ -53,8 +53,7 @@ and real-consumer acceptance gates must still pass.
 
 ## Install and run the CLI
 
-The registry commands use the published library and CLI `0.9.4` with
-MoonBit `0.10.20+65efd5b93`. Use the checkout for RC2 and `0.9.5`.
+The registry commands pin the library and CLI to `0.9.5` for MoonBit RC2.
 To evaluate a source checkout, run
 `moon run --target wasm cmd/i18n -- --help` and follow the
 [repository example](examples/rabbita_todo/README.mbt.md).
@@ -62,17 +61,17 @@ To evaluate a source checkout, run
 Add the library dependency to an application module:
 
 ~~~bash
-moon add lampclaw/i18n@0.9.4
+moon add lampclaw/i18n@0.9.5
 ~~~
 
 Run the pinned CLI directly from the registry; no global install is required:
 
 ~~~bash
-moonx lampclaw/i18n/cmd/i18n@0.9.4 --help
+moonx lampclaw/i18n/cmd/i18n@0.9.5 --help
 ~~~
 
 An optional native command can be installed with
-`moon install lampclaw/i18n/cmd/i18n@0.9.4 --bin ./bin`. Current Moon installs
+`moon install lampclaw/i18n/cmd/i18n@0.9.5 --bin ./bin`. Current Moon installs
 it as `i18n` (`i18n.exe` on Windows), ignoring the legacy binary-name metadata.
 To retain the `moon-i18n` command, run `mv ./bin/i18n ./bin/moon-i18n` on Unix,
 or `Rename-Item ./bin/i18n.exe moon-i18n.exe` in PowerShell.
@@ -83,7 +82,7 @@ Create a complete bilingual JavaScript module in a path that does not yet
 exist:
 
 ~~~bash
-moonx lampclaw/i18n/cmd/i18n@0.9.4 scaffold acme/hello ./hello
+moonx lampclaw/i18n/cmd/i18n@0.9.5 scaffold acme/hello ./hello
 cd hello
 moon update
 moon run --target js main
@@ -178,14 +177,14 @@ independently.
 From the application module, run:
 
 ~~~bash
-moonx lampclaw/i18n/cmd/i18n@0.9.4 generate \
+moonx lampclaw/i18n/cmd/i18n@0.9.5 generate \
   localization/config.json \
   localization/schema.json \
   localization/locales \
   i18n \
   public/i18n
 
-moonx lampclaw/i18n/cmd/i18n@0.9.4 check \
+moonx lampclaw/i18n/cmd/i18n@0.9.5 check \
   localization/config.json \
   localization/schema.json \
   localization/locales \

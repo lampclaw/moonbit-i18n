@@ -11,11 +11,12 @@ Historical tag-verification records below describe the checks performed at the
 time; those references were removed on 2026-10-14. Their full commit SHAs and
 archive checksums remain the release identities.
 
-The current development version is `0.9.5`. See the
+The current release target is `0.9.5`. See the
 [local maintenance results](releases/0.9.5-maintenance.md).
-Registry install examples and the
-verification request stay on published `0.9.4` until publication is verified.
-Refresh those pins and the changelog together after acceptance. Before future releases,
+Keep Registry examples on the published version during development. Set them
+to the release version with the dated changelog entry before packaging, since
+Mooncakes renders the README from the immutable archive. Update the Registry
+verification request only after local acceptance. Before future releases,
 select the next unused patch version and synchronize the CLI, manifests,
 generated output, and bilingual documentation with `scripts/version-contract.mjs`.
 Moon `0.1.20261207` (`454d7df`) bundles `mooncake-bin 0.1.20261201` (`1d347dc`).

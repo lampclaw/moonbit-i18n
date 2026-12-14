@@ -2,8 +2,8 @@
 
 [English](message-profile-migration.mbt.md)
 
-`0.9.5` 升级到 RC2 后无需迁移 message profile。测试开发版时应同时使用本地 CLI 和库。
-下方 Registry 示例使用已发布的 `0.9.4` 和 MoonBit `0.10.20+65efd5b93`。
+`0.9.5` 升级到 RC2 后无需迁移 message profile。
+下方 Registry 示例使用 `0.9.5` 和 MoonBit `1.0.0-rc2+ca74ebe6d`。
 每次升级都应使用与库版本一致的 CLI 重新生成绑定。
 
 `0.9.0` 要求显式声明 message 契约，并把稳定 MF2 与实验 date/time 行为分开。
@@ -50,7 +50,7 @@ version 2，但 profile 参与 contract hash；不匹配的 facade 与 catalog �
 3. 如果确实需要其中任意一项，选择
    `unicode-mf2-ldml48.2-js-v2+experimental-datetime-v1`，并记录该 authoring surface
    可能在 Unicode 稳定这些 function 时变化；
-4. 同时把库与 CLI 升级到 `0.9.4`，并在同一变更中重新生成 binding、generation
+4. 同时把库与 CLI 升级到 `0.9.5`，并在同一变更中重新生成 binding、generation
    manifest、deployment manifest 与所有 catalog chunk；
 5. 部署前运行 `check`、JavaScript test、浏览器/应用 test 与 production build，并把
    生成代码和 catalog 一起发布。
@@ -83,18 +83,18 @@ rich parts、locale negotiation 与 namespace loading 保持原有应用层形�
 ## 验证命令
 
 ~~~bash
-moon add lampclaw/i18n@0.9.4
-moon install lampclaw/i18n/cmd/i18n@0.9.4 --bin ./bin
+moon add lampclaw/i18n@0.9.5
+moon install lampclaw/i18n/cmd/i18n@0.9.5 --bin ./bin
 
-moonx lampclaw/i18n/cmd/i18n@0.9.4 generate \
+moonx lampclaw/i18n/cmd/i18n@0.9.5 generate \
   localization/config.json localization/schema.json localization/locales \
   i18n public/i18n
 
-moonx lampclaw/i18n/cmd/i18n@0.9.4 check \
+moonx lampclaw/i18n/cmd/i18n@0.9.5 check \
   localization/config.json localization/schema.json localization/locales \
   i18n public/i18n
 
-moonx lampclaw/i18n/cmd/i18n@0.9.4 pseudo \
+moonx lampclaw/i18n/cmd/i18n@0.9.5 pseudo \
   --message-profile unicode-mf2-ldml48.2-js-v2 \
   localization/schema.json en-US localization/locales/en-US.json \
   en-XA localization/locales/en-XA.json

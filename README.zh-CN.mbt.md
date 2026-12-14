@@ -13,7 +13,7 @@ JavaScript，并通过 `Result` 错误边界使用宿主环境的 `Intl`。
 
 ## 路线图与当前状态
 
-尚未发布的 `0.9.5` 将维护基线更新为 MoonBit `1.0.0-rc2+ca74ebe6d`、Node LTS `26.15.0`
+`0.9.5` 将维护基线更新为 MoonBit `1.0.0-rc2+ca74ebe6d`、Node LTS `26.15.0`
 和 Playwright `1.66.0`。它保留 `0.9.0` 冻结的 JavaScript Unicode
 MF2 candidate，以及应用 loader 的 10 秒超时、有界流式读取和重试请求隔离。
 新 scaffold 会端到端使用显式 stable `unicode-mf2-ldml48.2-js-v2`。Draft `:date`、
@@ -42,24 +42,24 @@ conformance 与真实消费者验收门槛。
 
 ## 安装与运行 CLI
 
-以下命令使用已发布的库和 CLI `0.9.4`，对应 MoonBit `0.10.20+65efd5b93`。
-使用 RC2 验证 `0.9.5` 时，请在源码仓库执行
+以下命令将库和 CLI 固定到适配 MoonBit RC2 的 `0.9.5`。
+验证本地源码时，请在仓库根目录执行
 `moon run --target wasm cmd/i18n -- --help`，并参考
 [仓库示例](examples/rabbita_todo/README.zh-CN.mbt.md)。
 
 向应用模块添加库依赖：
 
 ~~~bash
-moon add lampclaw/i18n@0.9.4
+moon add lampclaw/i18n@0.9.5
 ~~~
 
 直接运行 registry 中固定版本的 CLI，无需全局安装：
 
 ~~~bash
-moonx lampclaw/i18n/cmd/i18n@0.9.4 --help
+moonx lampclaw/i18n/cmd/i18n@0.9.5 --help
 ~~~
 
-也可用 `moon install lampclaw/i18n/cmd/i18n@0.9.4 --bin ./bin` 安装原生程序。
+也可用 `moon install lampclaw/i18n/cmd/i18n@0.9.5 --bin ./bin` 安装原生程序。
 当前 Moon 按目录命名为 `i18n`（Windows 为 `i18n.exe`），不采用旧的二进制名称配置。
 保留 `moon-i18n` 命令名时，Unix 执行 `mv ./bin/i18n ./bin/moon-i18n`；PowerShell
 执行 `Rename-Item ./bin/i18n.exe moon-i18n.exe`。安装源码 checkout 时，使用
@@ -68,7 +68,7 @@ moonx lampclaw/i18n/cmd/i18n@0.9.4 --help
 在尚不存在的路径中创建完整双语言 JavaScript 模块：
 
 ~~~bash
-moonx lampclaw/i18n/cmd/i18n@0.9.4 scaffold acme/hello ./hello
+moonx lampclaw/i18n/cmd/i18n@0.9.5 scaffold acme/hello ./hello
 cd hello
 moon update
 moon run --target js main
@@ -157,14 +157,14 @@ markup 名称。
 在应用模块中运行：
 
 ~~~bash
-moonx lampclaw/i18n/cmd/i18n@0.9.4 generate \
+moonx lampclaw/i18n/cmd/i18n@0.9.5 generate \
   localization/config.json \
   localization/schema.json \
   localization/locales \
   i18n \
   public/i18n
 
-moonx lampclaw/i18n/cmd/i18n@0.9.4 check \
+moonx lampclaw/i18n/cmd/i18n@0.9.5 check \
   localization/config.json \
   localization/schema.json \
   localization/locales \
